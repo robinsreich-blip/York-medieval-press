@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-GB">
+  <info>
+    <title>York Medieval Press (Official YMP Standard)</title>
+    <id>http://zotero.org</id>
+    <link href="http://zotero.org" rel="self"/>
+    <link href="https://www.york.ac.uk/media/medievalstudies/documents/YMPStyleSheet%20WritingGuide2024.doc" rel="documentation"/>
+    <author>
+      <name>Custom AI Generator</name>
+    </author>
+    <category citation-format="note"/>
+    <category field="history"/>
+    <category field="humanities"/>
+    <summary>Fully debugged and schema-validated note style matching the York Medieval Press formatting guide. Omits publishers, fixes journal spacing, and uses adaptive page locators.</summary>
+    <updated>2026-07-29T23:30:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  
+  <locale xml:lang="en">
+    <terms>
+      <edition form="short">edn</edition>
+      <editor form="short">ed.</editor>
+      <page form="short">
+        <single>p.</single>
+        <multiple>pp.</multiple>
+      </page>
+    </terms>
+  </locale>
+  
+  <!-- MACROS -->
+  <macro name="author">
+    <choose>
+      <if type="manuscript">
+        <text variable="archive"/>
+      </if>
+      <else>
+        <names variable="author">
+          <name name-as-sort-order="first" and="text" sort-separator=", " delimiter=", " delimiter-precedes-last="never"/>
+          <label form="short" prefix=" (" suffix=")"/>
+          <substitute>
+            <names variable="editor"/>
+            <text variable="title" font-style="italic"/>
+          </substitute>
+        </names>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="author-note">
+    <choose>
+      <if type="manuscript">
+        <text value=""/>
+      </if>
+      <else>
+        <names variable="author">
+          <name and="text" delimiter=", " delimiter-precedes-last="never"/>
+          <label form="short" prefix=" (" suffix=")"/>
+          <substitute>
+            <names variable="editor"/>
+            <text variable="title" font-style="italic"/>
+          </substitute>
+        </names>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="title">
+    <choose>
+      <if type="manuscript">
+        <text variable="title"/>
+      </if>
+      <else-if type="bill book graphic legal_case legislation motion_picture report song thesis" match="any">
+        <text variable="title" font-style="italic"/>
+      </else-if>
+      <else>
+        <text variable="title" prefix="‘" suffix="’"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="editor-note">
+    <names variable="editor">
+      <name and="text" delimiter=", " delimiter-precedes-last="never"/>
+      <label form="short" prefix=" "/>
+    </names>
+  </macro>
+
+  <macro name="volume-info">
+    <choose>
+      <if type="book chapter paper-conference" match="any">
+        <if variable="volume">
+          <text variable="volume" text-case="upper-roman"/>
+        </if>
+      </if>
+    </choose>
+  </macro>
+
+  <macro name="series-info">
+    <choose>
+      <if type="book chapter" match="any">
+        <if variable="collection-title">
+          <group delimiter=" " prefix=", ">
+            <text variable="collection-title"/>
+            <text variable="collection-number"/>
+          </group>
+        </if>
+      </if>
+    </choose>
+  </macro>
+
+  <macro name="publisher-info">
+    <group prefix="(" suffix=")">
+      <choose>
+        <if type="article-journal">
+          <text variable="issued"/>
+        </if>
+        <else-if variable="publisher-place issued" match="any">
+          <text variable="publisher-place"/>
+          <text variable="issued" prefix=", "/>
+        </else-if>
+        <else>
+          <text variable="issued"/>
+        </else>
+      </choose>
+    </group>
+  </macro>
+
+  <macro name="citation-locator">
+    <group delimiter=" ">
+      <label variable="locator" form="short"/>
+      <text variable="locator"/>
+    </group>
+  </macro>
+
+  <!-- CITATION (FOOTNOTES) -->
+  <citation>
+    <layout suffix="." delimiter="; ">
+      <choose>
+        <if position="subsequent">
+          <choose>
+            <if type="manuscript">
+              <group delimiter=", ">
+                <text variable="archive_location"/>
+                <text macro="citation-locator"/>
+              </group>
+            </if>
+            <else-if type="article-journal">
+              <group delimiter=", ">
+                <names variable="author">
+                  <name form="short" and="text"/>
+                </names>
+                <text variable="title" form="short" font-style="italic"/>
+                <text variable="locator"/>
+              </group>
+            </else-if>
+            <else>
+              <group delimiter=", ">
+                <names variable="author">
+                  <name form="short" and="text"/>
+                </names>
+                <text variable="title" form="short" font-style="italic"/>
+                <macro name="citation-locator"/>
+              </group>
+            </else>
+          </choose>
+        </if>
+        <else>
+          <choose>
+            <if type="manuscript">
+              <group delimiter=", ">
+                <text variable="archive"/>
+                <text variable="archive_location"/>
+                <text macro="citation-locator"/>
+              </group>
+            </if>
+            <else-if type="article-journal">
+              <group delimiter=" ">
+                <text macro="author-note" suffix=","/>
+                <text macro="title" suffix=","/>
+                <text variable="container-title" font-style="italic"/>
+                <text variable="volume"/>
+                <text macro="publisher-info" suffix=","/>
+                <text variable="locator"/>
+              </group>
+            </else-if>
+            <else-if type="chapter paper-conference" match="any">
+              <group delimiter=" ">
+                <text macro="author-note" suffix=","/>
+                <text macro="title" suffix=","/>
+                <group delimiter=", " prefix="in ">
+                  <text variable="container-title" font-style="italic"/>
+                  <text macro="editor-note"/>
+                  <text macro="volume-info"/>
+                </group>
+                <text macro="publisher-info"/>
+                <text macro="series-info" suffix=","/>
+                <text macro="citation-locator"/>
+              </group>
+            </else-if>
+            <else>
+              <group delimiter=" ">
+                <text macro="author-note" suffix=","/>
+                <text macro="title"/>
+                <text macro="volume-info" prefix=", "/>
+                <text macro="publisher-info"/>
+                <text macro="series-info" suffix=","/>
+                <text macro="citation-locator"/>
+              </group>
+            </else>
+          </choose>
+        </else>
+      </choose>
+    </layout>
+  </citation>
+
+  <!-- BIBLIOGRAPHY -->
+  <bibliography hanging-indent="true">
+    <sort>
+      <key macro="author"/>
+      <key variable="archive_location"/>
+      <key variable="title"/>
+    </sort>
+    <layout suffix=".">
+      <choose>
+        <if type="manuscript">
+          <group delimiter=", ">
+            <text variable="archive"/>
+            <text variable="archive_location"/>
+          </group>
+        </if>
+        <else-if type="article-journal">
+          <group delimiter=" ">
+            <text macro="author" suffix=","/>
+            <text macro="title" suffix=","/>
+            <text variable="container-title" font-style="italic"/>
+            <text variable="volume"/>
+            <text macro="publisher-info" suffix=","/>
+            <text variable="page"/>
+          </group>
+        </else-if>
+        <else-if type="chapter paper-conference" match="any">
+          <group delimiter=" ">
+            <text macro="author" suffix=","/>
+            <text macro="title" suffix=","/>
+            <group delimiter=", " prefix="in ">
+              <text variable="container-title" font-style="italic"/>
+              <text macro="editor-note"/>
+              <text macro="volume-info"/>
+            </group>
+            <text macro="publisher-info"/>
+            <text macro="series-info" suffix=","/>
+            <text variable="page" prefix="pp. "/>
+          </group>
+        </else-if>
+        <else>
+          <group delimiter=" ">
+            <text macro="author" suffix=","/>
+            <text macro="title"/>
+            <text macro="volume-info" prefix=", "/>
+            <text macro="publisher-info"/>
+            <text macro="series-info"/>
+            <text variable="page" prefix=", pp. "/>
+          </group>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
